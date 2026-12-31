@@ -54,13 +54,36 @@ require("lazy").setup({
 		vim.keymap.set('n', '<leader>se', ts.emoji, { desc = '[S]earch [E]moji' })
 	  end,
 	},
-	{ 'sainnhe/everforest' },
+	{
+		'ellisonleao/gruvbox.nvim',
+		priority = 1000,
+		config = function()
+			require('gruvbox').setup({ contrast = 'soft' })
+		end,
+	},
 	{ 'vim-airline/vim-airline' },
 	{ 'vim-airline/vim-airline-themes' },
 	{ 'nvim-lua/plenary.nvim' },
 	{ 'vimwiki/vimwiki' },
 -- 	{ 'MeanderingProgrammer/render-markdown.nvim' },
 	{ 'tpope/vim-fugitive' },
+	{
+		'NeogitOrg/neogit',
+		dependencies = { 'nvim-lua/plenary.nvim' },
+		opts = {},
+		keys = {
+			{ '<leader>gn', '<cmd>Neogit<cr>', desc = 'Neogit' },
+		},
+	},
+	{
+		'lewis6991/gitsigns.nvim',
+		opts = {},
+	},
+	{
+		'sindrets/diffview.nvim',
+		dependencies = { 'nvim-lua/plenary.nvim', 'nvim-tree/nvim-web-devicons' },
+		opts = {},
+	},
 	{ 'nvim-treesitter/nvim-treesitter', 
 		build = ':TSUpdate',
 		opts = {
@@ -101,7 +124,7 @@ require("lazy").setup({
   },
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
-  install = { colorscheme = { "everforest" } },
+  install = { colorscheme = { "gruvbox" } },
   -- automatically check for plugin updates
   checker = { enabled = true },
 })
