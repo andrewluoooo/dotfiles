@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode-go/deepseek-v4.1-flash-fast",
+  "plugins": [
+    "superpowers@git+https://github.com/obra/superpowers.git",
+    "opencode-latex@0.3.2"
+  ],
+  "mcp": {
+    "servers": {
+      "readwise": {
+        "type": "remote",
+        "url": "https://mcp2.readwise.io/mcp"
+      }
+    }
+  }
+}

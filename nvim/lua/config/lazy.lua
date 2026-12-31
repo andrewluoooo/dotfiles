@@ -54,31 +54,77 @@ require("lazy").setup({
 		vim.keymap.set('n', '<leader>se', ts.emoji, { desc = '[S]earch [E]moji' })
 	  end,
 	},
-	{ 'sainnhe/everforest' },
+	{
+		'ellisonleao/gruvbox.nvim',
+		priority = 1000,
+		config = function()
+			require('gruvbox').setup({ contrast = 'soft' })
+		end,
+	},
 	{ 'vim-airline/vim-airline' },
 	{ 'vim-airline/vim-airline-themes' },
 	{ 'nvim-lua/plenary.nvim' },
 	{ 'vimwiki/vimwiki' },
-	{ 'MeanderingProgrammer/render-markdown.nvim' },
+-- 	{ 'MeanderingProgrammer/render-markdown.nvim' },
 	{ 'tpope/vim-fugitive' },
-	{ 'nvim-treesitter/nvim-treesitter' },
+	{
+		'NeogitOrg/neogit',
+		dependencies = { 'nvim-lua/plenary.nvim' },
+		opts = {},
+		keys = {
+			{ '<leader>gn', '<cmd>Neogit<cr>', desc = 'Neogit' },
+		},
+	},
+	{
+		'lewis6991/gitsigns.nvim',
+		opts = {},
+	},
+	{
+		'sindrets/diffview.nvim',
+		dependencies = { 'nvim-lua/plenary.nvim', 'nvim-tree/nvim-web-devicons' },
+		opts = {},
+	},
+	{ 'nvim-treesitter/nvim-treesitter', 
+		build = ':TSUpdate',
+		opts = {
+			highlight = {
+				enable = true,
+				additional_vim_regex_highlighting = true
+			}
+		}
+	},
 	{ 'img-paste-devs/img-paste.vim' },
 	-- LSP Abilities
-	{ 'neovim/nvim-lspconfig' },
-	{ 'hrsh7th/cmp-nvim-lsp' },
-	{ 'hrsh7th/cmp-buffer' },
-	{ 'hrsh7th/cmp-path' },
-	{ 'hrsh7th/cmp-cmdline' },
-	{ 'hrsh7th/nvim-cmp' },
+	-- { 'neovim/nvim-lspconfig' },
+	-- { 'hrsh7th/cmp-nvim-lsp' },
+	-- { 'hrsh7th/cmp-buffer' },
+	-- { 'hrsh7th/cmp-path' },
+	-- { 'hrsh7th/cmp-cmdline' },
+	-- { 'hrsh7th/nvim-cmp' },
 	-- Tree File Browser
 	{ 'preservim/nerdtree' },
 	-- FZF
 	{ 'junegunn/fzf' },
 	{ 'junegunn/fzf.vim' },
+	{ 'jamessan/vim-gnupg' },
+	{ "ziontee113/icon-picker.nvim",
+	enabled = false;
+    config = function()
+        require("icon-picker").setup({ disable_legacy_commands = true })
+
+        local opts = { noremap = true, silent = true }
+
+--        vim.keymap.set("n", "<Leader><Leader>i", "<cmd>IconPickerNormal<cr>", opts)
+        --vim.keymap.set("n", "<Leader><Leader>y", "<cmd>IconPickerYank<cr>", opts) --> Yank the selected icon into register
+        --vim.keymap.set("i", "<C-i>", "<cmd>IconPickerInsert<cr>", opts)
+    end
+	},
+	{ 'inkarkat/vim-mark' },
+	{ 'inkarkat/vim-ingo-library' }
   },
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
-  install = { colorscheme = { "habermax" } },
+  install = { colorscheme = { "gruvbox" } },
   -- automatically check for plugin updates
   checker = { enabled = true },
 })
