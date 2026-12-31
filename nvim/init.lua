@@ -3,7 +3,8 @@
 
 require("config.lazy")
 -- require("telescope").load_extension("emoji")
-vim.cmd("colorscheme everforest")
+vim.o.termguicolors = true
+vim.cmd("colorscheme gruvbox")
 
 vim.cmd("autocmd BufWinLeave *.* mkview")
 vim.cmd("autocmd BufWinEnter *.* silent! loadview")
